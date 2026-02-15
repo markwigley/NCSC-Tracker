@@ -1,0 +1,16 @@
+services:
+  - type: cron
+    name: nc-petition-tracker
+    runtime: python
+    schedule: "0 18 * * 5"  # Every Friday at 6 PM (set timezone in Render dashboard to US/Eastern)
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: EMAIL_APP_PASSWORD
+        sync: false  # Must be set manually in the Render dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: EMAIL_RECIPIENTS
+        value: mswigley@wardandsmith.com
+      - key: EMAIL_SENDER
+        value: 4thcircuitappeals@gmail.com
